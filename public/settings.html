@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings – Automation Playground</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="settings">
+  <a class="skip-link" href="#main" data-testid="skip-link">Skip to content</a>
+
+  <header class="site-header" data-testid="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" data-testid="site-name">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="currentColor"/><path d="M6 19c3 0 3-2 5-2s2 2 5 2 3-2 5-2 2 2 5 2" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="19" cy="10" r="2.6" fill="#fff"/></svg>
+        <span>Automation Playground</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/" id="nav-home" data-testid="nav-home">Home</a>
+        <a href="/docs" id="nav-docs" data-testid="nav-docs">Docs</a>
+        <a href="/settings" id="nav-settings" data-testid="nav-settings" aria-current="page">Settings</a>
+      </nav>
+    </div>
+  </header>
+
+  <p class="modes-badge" data-testid="active-modes" role="status" hidden></p>
+
+  <main id="main" class="container main">
+    <h1 class="page-title" data-testid="page-title">Settings</h1>
+    <p class="lead">Challenge modes make the site harder to automate on purpose, one skill at a time. All modes are off by default. Your choice is saved in this browser only.</p>
+
+    <form class="card settings-form" id="settings-form" name="settings-form" data-testid="settings-form" novalidate>
+      <fieldset class="modes-fieldset">
+        <legend class="field-label">Challenge modes</legend>
+        <div class="mode-list" id="mode-list" data-testid="mode-list"></div>
+      </fieldset>
+
+      <div class="field seed-field">
+        <label class="field-label" for="seed-input" data-testid="seed-label">Random seed (optional)</label>
+        <input class="input" id="seed-input" name="seed" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 42" aria-describedby="seed-help" data-testid="seed-input">
+        <p class="hint" id="seed-help">With a seed, random delays, shuffles and Flaky API failures repeat the same way on every run. You can also use <code>?seed=42</code> in the URL.</p>
+      </div>
+
+      <div class="settings-actions">
+        <button type="submit" class="btn btn-primary" id="save-settings-btn" data-testid="save-settings-btn">Save settings</button>
+        <button type="button" class="btn btn-secondary" id="reset-settings-btn" data-testid="reset-settings-btn">Reset settings</button>
+        <a class="btn btn-ghost" href="/" data-testid="settings-back-home">Back to calculator</a>
+      </div>
+      <p class="status-message" id="settings-status" data-testid="settings-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="card">
+      <h2>Turn a mode on from the URL</h2>
+      <p>Add <code>?mode=</code> to the address to use a mode for one test run without changing your saved settings. Combine modes with commas.</p>
+      <ul class="url-examples" data-testid="url-examples">
+        <li><a href="/?mode=delay"><code>/?mode=delay</code></a></li>
+        <li><a href="/?mode=shuffle&amp;seed=42"><code>/?mode=shuffle&amp;seed=42</code></a></li>
+        <li><a href="/?mode=iframe,native-select"><code>/?mode=iframe,native-select</code></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-testid="site-footer">
+    <div class="container footer-inner">
+      <span>Automation Playground <span id="app-version" data-testid="app-version">v1.0.0</span> · Build <time id="build-date" data-testid="build-date" datetime="2026-12-02">2026-12-02</time></span>
+      <span class="footer-note">Practice site for test automation. Estimates only, not medical advice.</span>
+    </div>
+  </footer>
+
+  <script src="/js/core.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/settings.js"></script>
+</body>
+</html>

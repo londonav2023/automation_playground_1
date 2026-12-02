@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calories Burned From Swimming</title>
+  <meta name="description" content="Automation Playground: a practice site for test automation. Search a swimming technique and calculate the calories burned.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main" data-testid="skip-link">Skip to content</a>
+
+  <header class="site-header" data-testid="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" data-testid="site-name">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="currentColor"/><path d="M6 19c3 0 3-2 5-2s2 2 5 2 3-2 5-2 2 2 5 2" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="19" cy="10" r="2.6" fill="#fff"/></svg>
+        <span>Automation Playground</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/" id="nav-home" data-testid="nav-home" aria-current="page">Home</a>
+        <a href="/docs" id="nav-docs" data-testid="nav-docs">Docs</a>
+        <a href="/settings" id="nav-settings" data-testid="nav-settings">Settings</a>
+      </nav>
+    </div>
+  </header>
+
+  <p class="modes-badge" data-testid="active-modes" role="status" hidden></p>
+
+  <main id="main" class="container main">
+    <h1 class="page-title" id="page-title" data-testid="page-title">Calories Burned From Swimming</h1>
+    <p class="lead">Search for a swimming technique, pick it, enter your weight and workout time, and see how many calories you burned.</p>
+
+    <div class="banner banner-error" id="search-error-banner" role="alert" data-testid="search-error-banner" hidden>
+      <span data-testid="search-error-message">Something went wrong. Please try again.</span>
+      <button type="button" class="btn btn-small" id="search-retry-btn" data-testid="search-retry-btn">Retry</button>
+    </div>
+
+    <section class="card search-card" aria-labelledby="search-label">
+      <label class="field-label" id="search-label" for="search-input" data-testid="search-label">Find a swimming technique</label>
+      <div class="search-box" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" data-testid="search-icon"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input class="input search-input" id="search-input" name="q" type="text"
+               placeholder="Search swimming technique" autocomplete="off" spellcheck="false" enterkeyhint="search"
+               aria-describedby="search-message" aria-controls="results-list" data-testid="search-input">
+        <button type="button" class="icon-btn search-clear" id="search-clear" aria-label="Clear search" data-testid="search-clear" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <p class="hint" id="search-message" data-testid="search-message" aria-live="polite" hidden></p>
+
+      <div class="or-row">
+        <label class="field-label" for="technique-dropdown" data-testid="technique-dropdown-label">…or choose a technique</label>
+        <select class="input" id="technique-dropdown" name="technique" data-testid="technique-dropdown">
+          <option value="" data-testid="technique-option-placeholder">Select a technique</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="results" aria-label="Search results" aria-live="polite" data-testid="results-section">
+      <div class="spinner" id="search-spinner" role="status" data-testid="search-spinner" hidden><span class="sr-only">Loading results…</span></div>
+      <p class="results-count" id="results-count" data-testid="results-count" hidden></p>
+      <ul class="results-list" id="results-list" data-testid="results-list" hidden></ul>
+
+      <div class="empty-state" id="no-results-container" data-testid="no-results-container" hidden>
+        <p id="no-results" data-testid="no-results"></p>
+        <a href="/" id="show-all-link" data-testid="show-all-link">Show all techniques</a>
+      </div>
+
+      <div class="empty-state" id="not-found-container" data-testid="not-found-container" hidden>
+        <p id="not-found" data-testid="not-found">Technique not found</p>
+        <a href="/" id="back-to-search" data-testid="back-to-search">Back to search</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="modal-overlay" data-testid="modal-overlay" hidden>
+    <div class="modal" id="calc-modal" role="dialog" aria-modal="true" aria-label="How Many Calories Did I Burn?" data-testid="calc-modal">
+      <div class="modal-body" id="calc-mount" data-testid="calc-mount"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer" data-testid="site-footer">
+    <div class="container footer-inner">
+      <span>Automation Playground <span id="app-version" data-testid="app-version">v1.0.0</span> · Build <time id="build-date" data-testid="build-date" datetime="2026-12-02">2026-12-02</time></span>
+      <span class="footer-note">Practice site for test automation. Estimates only, not medical advice.</span>
+    </div>
+  </footer>
+
+  <script src="/js/core.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/calculator.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
