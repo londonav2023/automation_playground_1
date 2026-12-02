@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs – Automation Playground</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="docs">
+  <a class="skip-link" href="#main" data-testid="skip-link">Skip to content</a>
+
+  <header class="site-header" data-testid="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" data-testid="site-name">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="currentColor"/><path d="M6 19c3 0 3-2 5-2s2 2 5 2 3-2 5-2 2 2 5 2" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="19" cy="10" r="2.6" fill="#fff"/></svg>
+        <span>Automation Playground</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/" id="nav-home" data-testid="nav-home">Home</a>
+        <a href="/docs" id="nav-docs" data-testid="nav-docs" aria-current="page">Docs</a>
+        <a href="/settings" id="nav-settings" data-testid="nav-settings">Settings</a>
+      </nav>
+    </div>
+  </header>
+
+  <p class="modes-badge" data-testid="active-modes" role="status" hidden></p>
+
+  <main id="main" class="container main docs">
+    <h1 class="page-title" data-testid="page-title">Docs</h1>
+    <p class="lead">Everything you need to work out expected results and write stable tests: the formula, the dataset, the validation rules, the API and the full locator list.</p>
+
+    <nav class="card toc" aria-label="On this page">
+      <ol>
+        <li><a href="#formula">Formula</a></li>
+        <li><a href="#dataset">Technique dataset</a></li>
+        <li><a href="#validation">Validation rules</a></li>
+        <li><a href="#api">API</a></li>
+        <li><a href="#locators">Locators</a></li>
+        <li><a href="#modes">Challenge modes and URL parameters</a></li>
+        <li><a href="#exercises">Practice exercises</a></li>
+        <li><a href="#changelog">Changelog</a></li>
+      </ol>
+    </nav>
+
+    <section id="formula" class="card" data-testid="docs-formula">
+      <h2>Formula</h2>
+      <p class="formula-big"><strong>kcal = MET × weight<sub>kg</sub> × minutes / 60</strong></p>
+      <ul>
+        <li>Weight is converted to kg first: <strong>1 lb = 0.45359237 kg</strong>, <strong>1 stone = 14 lb</strong>.</li>
+        <li>Full precision is kept during the calculation. Only the final result is rounded, to the nearest whole number (0.5 rounds up).</li>
+        <li>Worked example: freestyle light/moderate (MET 5.8), 150 lb, 30 minutes → 5.8 × 68.039 × 0.5 = 197.3 → <strong>197 kcal</strong>.</li>
+        <li>Second example: butterfly (MET 13.8), 70 kg, 60 minutes → 13.8 × 70 × 1 = <strong>966 kcal</strong>.</li>
+      </ul>
+      <h3>Unit conversion in the form</h3>
+      <p>Changing the unit converts the weight already typed and rounds it to 1 decimal: 150 lb → <code>68.0</code> kg, 68.0 kg → <code>149.9</code> lb, 150 lb → <code>10</code> stone <code>10.0</code> pounds. The calculation then uses the converted value shown in the field.</p>
+    </section>
+
+    <section id="dataset" class="card" data-testid="docs-dataset">
+      <h2>Technique dataset (v1)</h2>
+      <p>MET values are approximate, taken from the Compendium of Physical Activities, and frozen for version 1.x. The list is sorted A–Z by name (case-insensitive, character by character — so “Swimming laps…” comes before “Swimming, …”).</p>
+      <div class="table-wrap">
+        <table class="table" data-testid="dataset-table">
+          <thead><tr><th scope="col">ID</th><th scope="col">Technique name</th><th scope="col">MET</th></tr></thead>
+          <tbody id="dataset-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="validation" class="card" data-testid="docs-validation">
+      <h2>Validation rules</h2>
+      <p>Every field is checked when you leave it (on blur) and again on Calculate. Spaces before or after a value are removed first. The checks run in this order: required → number → positive → range. A value with more decimal places than allowed shows the field's range message.</p>
+      <div class="table-wrap">
+        <table class="table" data-testid="validation-table">
+          <thead><tr><th scope="col">Field</th><th scope="col">Valid range</th><th scope="col">Error message</th></tr></thead>
+          <tbody>
+            <tr><td>Weight (lb)</td><td>44–660, up to 1 decimal</td><td>Weight must be between 44 and 660 lb</td></tr>
+            <tr><td>Weight (kg)</td><td>20–300, up to 1 decimal</td><td>Weight must be between 20 and 300 kg</td></tr>
+            <tr><td>Stone</td><td>3–47, whole number</td><td>Stone must be between 3 and 47</td></tr>
+            <tr><td>Pounds (with stone)</td><td>0–13.9, up to 1 decimal</td><td>Pounds must be between 0 and 13.9</td></tr>
+            <tr><td>Duration</td><td>1–600 minutes, whole number</td><td>Duration must be between 1 and 600 minutes</td></tr>
+            <tr><td>Any number field, empty</td><td>—</td><td>This field is required</td></tr>
+            <tr><td>Any number field, letters or symbols (also <code>68,5</code>)</td><td>—</td><td>Enter a number</td></tr>
+            <tr><td>Any number field, negative</td><td>—</td><td>Enter a positive number</td></tr>
+            <tr><td>Search box, 1 character</td><td>2+ characters</td><td>Type at least 2 characters</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>System errors: if the API cannot be reached, a banner shows “Something went wrong. Please try again.” with a Retry button, and the form keeps what you typed. If a technique ID in the URL does not exist (<a href="/?technique=SW-99"><code>/?technique=SW-99</code></a>), the page shows “Technique not found” and a link back to search.</p>
+    </section>
+
+    <section id="api" class="card" data-testid="docs-api">
+      <h2>API</h2>
+      <p>The UI uses this same public API, so you can compare UI and API results. All responses are JSON. CORS is open, no authentication is needed.</p>
+      <div class="table-wrap">
+        <table class="table" data-testid="api-table">
+          <thead><tr><th scope="col">Method</th><th scope="col">Endpoint</th><th scope="col">Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>GET</td><td><code>/api/techniques?q=back</code></td><td>Search techniques (sorted A–Z). Without <code>q</code>, returns all. 1 character → 400.</td></tr>
+            <tr><td>GET</td><td><code>/api/techniques/{id}</code></td><td>One technique. 404 if not found.</td></tr>
+            <tr><td>POST</td><td><code>/api/calculate</code></td><td>Calculate calories. 400 with field errors if input is invalid.</td></tr>
+            <tr><td>GET</td><td><code>/api/version</code></td><td>App version and build date.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>GET /api/techniques?q=back</h3>
+<pre class="code"><code>200 OK
+{
+  "query": "back",
+  "count": 1,
+  "results": [
+    { "id": "SW-03", "name": "Swimming, backstroke, general", "met": 4.8 }
+  ]
+}
+
+GET /api/techniques?q=b  →  400 Bad Request
+{ "errors": [ { "field": "q", "message": "Type at least 2 characters" } ] }</code></pre>
+
+      <h3>GET /api/techniques/{id}</h3>
+<pre class="code"><code>GET /api/techniques/SW-05  →  200 OK
+{ "id": "SW-05", "name": "Swimming, butterfly, general", "met": 13.8 }
+
+GET /api/techniques/SW-99  →  404 Not Found
+{ "error": "Technique not found" }</code></pre>
+
+      <h3>POST /api/calculate</h3>
+      <p>Body fields: <code>techniqueId</code>, <code>unit</code> (<code>lb</code>, <code>kg</code> or <code>st</code>), <code>minutes</code> and the weight. For <code>lb</code> and <code>kg</code> send <code>weight</code>; for <code>st</code> send <code>stone</code> and <code>pounds</code> instead. Numbers may be sent as JSON numbers or strings.</p>
+<pre class="code"><code>POST /api/calculate
+Content-Type: application/json
+
+{ "techniqueId": "SW-02", "weight": 150, "unit": "lb", "minutes": 30 }
+
+200 OK
+{
+  "techniqueId": "SW-02",
+  "techniqueName": "Swimming laps, freestyle, light/moderate effort",
+  "met": 5.8,
+  "unit": "lb",
+  "minutes": 30,
+  "weightKg": 68.0388555,
+  "hours": 0.5,
+  "kcalExact": 197.31268095,
+  "kcal": 197
+}
+
+{ "techniqueId": "SW-05", "stone": 11, "pounds": 0, "unit": "st", "minutes": 60 }   →   "kcal": 964</code></pre>
+<pre class="code"><code>POST /api/calculate
+{ "techniqueId": "SW-02", "weight": 19.9, "unit": "kg", "minutes": 601 }
+
+400 Bad Request
+{
+  "errors": [
+    { "field": "weight", "message": "Weight must be between 20 and 300 kg" },
+    { "field": "minutes", "message": "Duration must be between 1 and 600 minutes" }
+  ]
+}</code></pre>
+      <p>Other responses: unknown <code>techniqueId</code> → 404 <code>{"error":"Technique not found"}</code>; body that is not a JSON object → 400 with field <code>body</code>; wrong method → 405; unknown endpoint → 404.</p>
+<pre class="code"><code>curl -s "http://localhost:3000/api/techniques?q=stroke"
+curl -s -X POST http://localhost:3000/api/calculate \
+  -H "Content-Type: application/json" \
+  -d '{"techniqueId":"SW-02","weight":150,"unit":"lb","minutes":30}'</code></pre>
+      <p><strong>Flaky API from Postman / REST Assured:</strong> add <code>?mode=flaky-api</code> to <code>/api/calculate</code> and about 1 in 5 calls return <code>503 {"error":"Something went wrong. Please try again."}</code>. Add <code>&amp;seed=42&amp;call=0</code>, <code>call=1</code>, … to make the failures repeatable.</p>
+    </section>
+
+    <section id="locators" class="card" data-testid="docs-locators">
+      <h2>Locators</h2>
+      <p>Every interactive element has a <code>data-testid</code> that never changes within a major version. Form fields also have a unique <code>id</code>, a <code>name</code> and a visible <code>&lt;label&gt;</code>. In Dynamic IDs mode the <code>id</code> gets a random suffix on every load — <code>data-testid</code> and <code>name</code> stay the same.</p>
+      <div class="table-wrap">
+        <table class="table" data-testid="locators-table">
+          <thead><tr><th scope="col">data-testid</th><th scope="col">id</th><th scope="col">name</th><th scope="col">Element</th></tr></thead>
+          <tbody>
+            <tr class="group"><th colspan="4" scope="rowgroup">Header and footer</th></tr>
+            <tr><td><code>site-name</code></td><td></td><td></td><td>Site name link “Automation Playground”</td></tr>
+            <tr><td><code>nav-home</code>, <code>nav-docs</code>, <code>nav-settings</code></td><td>same</td><td></td><td>Header links</td></tr>
+            <tr><td><code>page-title</code></td><td><code>page-title</code></td><td></td><td>Page heading (h1)</td></tr>
+            <tr><td><code>active-modes</code></td><td></td><td></td><td>“Challenge modes on: …” notice (only when a mode is on)</td></tr>
+            <tr><td><code>app-version</code>, <code>build-date</code></td><td>same</td><td></td><td>Footer version (v1.0.0) and build date</td></tr>
+
+            <tr class="group"><th colspan="4" scope="rowgroup">Search</th></tr>
+            <tr><td><code>search-input</code></td><td><code>search-input</code></td><td><code>q</code></td><td>Search box</td></tr>
+            <tr><td><code>search-icon</code></td><td></td><td></td><td>Search icon</td></tr>
+            <tr><td><code>search-clear</code></td><td><code>search-clear</code></td><td></td><td>Clear (X) button, only visible when the box has text</td></tr>
+            <tr><td><code>search-message</code></td><td><code>search-message</code></td><td></td><td>“Type at least 2 characters”</td></tr>
+            <tr><td><code>technique-dropdown</code></td><td><code>technique-dropdown</code></td><td><code>technique</code></td><td>“…or choose a technique” select</td></tr>
+            <tr><td><code>technique-option-SW-01</code> … <code>technique-option-SW-10</code></td><td></td><td></td><td>Dropdown options (<code>technique-option-placeholder</code> for “Select a technique”)</td></tr>
+            <tr><td><code>search-spinner</code></td><td><code>search-spinner</code></td><td></td><td>Loading spinner</td></tr>
+            <tr><td><code>results-count</code></td><td><code>results-count</code></td><td></td><td>“3 results”</td></tr>
+            <tr><td><code>results-list</code></td><td><code>results-list</code></td><td></td><td>Results list (ul)</td></tr>
+            <tr><td><code>result-item-SW-01</code> … <code>result-item-SW-10</code></td><td><code>result-SW-01</code> …</td><td></td><td>Result links, one per technique ID</td></tr>
+            <tr><td><code>result-highlight</code></td><td></td><td></td><td>Bold matching text inside a result</td></tr>
+            <tr><td><code>no-results</code></td><td><code>no-results</code></td><td></td><td>“No techniques found for ‘xyz’”</td></tr>
+            <tr><td><code>show-all-link</code></td><td><code>show-all-link</code></td><td></td><td>“Show all techniques” link</td></tr>
+            <tr><td><code>not-found</code>, <code>back-to-search</code></td><td>same</td><td></td><td>“Technique not found” and its link</td></tr>
+            <tr><td><code>search-error-banner</code>, <code>search-retry-btn</code></td><td>same</td><td></td><td>Page error banner and Retry</td></tr>
+
+            <tr class="group"><th colspan="4" scope="rowgroup">Calculator modal</th></tr>
+            <tr><td><code>modal-overlay</code></td><td><code>modal-overlay</code></td><td></td><td>Dark area around the modal (click to close)</td></tr>
+            <tr><td><code>calc-modal</code></td><td><code>calc-modal</code></td><td></td><td>The dialog</td></tr>
+            <tr><td><code>calc-title</code></td><td><code>calc-title</code></td><td></td><td>“How Many Calories Did I Burn?”</td></tr>
+            <tr><td><code>calc-technique-name</code></td><td><code>calc-technique-name</code></td><td></td><td>Chosen technique name</td></tr>
+            <tr><td><code>calc-close</code></td><td><code>calc-close</code></td><td></td><td>Close (X) button</td></tr>
+            <tr><td><code>weight-input</code></td><td><code>weight-input</code></td><td><code>weight</code></td><td>Weight field (lb or kg)</td></tr>
+            <tr><td><code>weight-unit-suffix</code></td><td></td><td></td><td>Unit shown inside the weight field</td></tr>
+            <tr><td><code>stone-input</code>, <code>pounds-input</code></td><td><code>stone-input</code>, <code>pounds-input</code></td><td><code>stone</code>, <code>pounds</code></td><td>Stone/Pounds fields (only with Stone/Pounds)</td></tr>
+            <tr><td><code>unit-select</code></td><td><code>unit-select</code></td><td><code>unit</code></td><td>Unit dropdown. Custom list by default (a button with <code>role="combobox"</code>); a native <code>&lt;select&gt;</code> in Native select mode</td></tr>
+            <tr><td><code>unit-options</code></td><td><code>unit-listbox</code></td><td></td><td>Custom list (ul, <code>role="listbox"</code>)</td></tr>
+            <tr><td><code>unit-option-lb</code>, <code>unit-option-kg</code>, <code>unit-option-st</code></td><td>same</td><td></td><td>Unit options: Pounds, Kilograms, Stone/Pounds</td></tr>
+            <tr><td><code>unit-selected</code></td><td></td><td></td><td>Selected unit text in the custom dropdown</td></tr>
+            <tr><td><code>duration-input</code></td><td><code>duration-input</code></td><td><code>duration</code></td><td>Duration in minutes</td></tr>
+            <tr><td><code>error-weight</code>, <code>error-stone</code>, <code>error-pounds</code>, <code>error-duration</code></td><td>same</td><td></td><td>Field error messages</td></tr>
+            <tr><td><code>calculate-btn</code></td><td><code>calculate-btn</code></td><td></td><td>Calculate (disabled until the form is valid)</td></tr>
+            <tr><td><code>reset-btn</code></td><td><code>reset-btn</code></td><td></td><td>Reset</td></tr>
+            <tr><td><code>calc-result</code></td><td><code>calc-result</code></td><td></td><td>“—” or “Calories burned: 197 kcal” (also has a <code>data-kcal</code> attribute)</td></tr>
+            <tr><td><code>calc-result-value</code></td><td></td><td></td><td>Only the number, e.g. “197”</td></tr>
+            <tr><td><code>calc-spinner</code></td><td></td><td></td><td>Spinner while calculating</td></tr>
+            <tr><td><code>result-note</code></td><td></td><td></td><td>“Estimate based on MET values. Not medical advice.”</td></tr>
+            <tr><td><code>show-calculation</code></td><td><code>show-calculation</code></td><td></td><td>“Show calculation” link</td></tr>
+            <tr><td><code>calc-details</code></td><td><code>calc-details</code></td><td></td><td>Expanded formula: <code>calc-detail-met</code>, <code>calc-detail-weight-kg</code>, <code>calc-detail-hours</code>, <code>calc-detail-kcal-exact</code>, <code>calc-detail-kcal</code></td></tr>
+            <tr><td><code>error-banner</code>, <code>retry-btn</code></td><td>same</td><td></td><td>“Something went wrong. Please try again.” banner and Retry</td></tr>
+            <tr><td><code>calc-iframe</code></td><td><code>calc-iframe</code></td><td><code>calc-iframe</code></td><td>The iframe (Iframe mode)</td></tr>
+            <tr><td><code>calc-host</code></td><td></td><td></td><td><code>&lt;ap-calculator&gt;</code> shadow host (Shadow DOM mode)</td></tr>
+
+            <tr class="group"><th colspan="4" scope="rowgroup">Overlays and Settings</th></tr>
+            <tr><td><code>cookie-banner</code>, <code>cookie-accept</code>, <code>cookie-reject</code></td><td>same</td><td></td><td>Cookie banner (Cookie banner mode)</td></tr>
+            <tr><td><code>mode-toggle-delay</code> … <code>mode-toggle-cookie-banner</code></td><td><code>mode-delay</code> …</td><td><code>modes</code></td><td>Challenge mode checkboxes</td></tr>
+            <tr><td><code>seed-input</code></td><td><code>seed-input</code></td><td><code>seed</code></td><td>Random seed</td></tr>
+            <tr><td><code>save-settings-btn</code>, <code>reset-settings-btn</code>, <code>settings-status</code></td><td>same</td><td></td><td>Save, Reset settings and the status message</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="modes" class="card" data-testid="docs-modes">
+      <h2>Challenge modes and URL parameters</h2>
+      <p>Each mode is off by default. Turn modes on in <a href="/settings">Settings</a> (saved in this browser) or for one run with the URL. Modes from Settings and from the URL are combined.</p>
+      <div class="table-wrap">
+        <table class="table" data-testid="modes-table">
+          <thead><tr><th scope="col">Mode</th><th scope="col">URL</th><th scope="col">What changes</th><th scope="col">Skill practised</th></tr></thead>
+          <tbody id="modes-body"></tbody>
+        </table>
+      </div>
+      <h3>URL parameters</h3>
+      <ul>
+        <li><code>?q=back</code> — fills the search box and searches at once.</li>
+        <li><code>?technique=SW-02</code> — opens the calculator for that technique. An unknown ID shows “Technique not found”.</li>
+        <li><code>?mode=delay</code> or <code>?mode=delay,shuffle</code> — turns modes on for this page load.</li>
+        <li><code>?seed=42</code> — random delays, shuffles and Flaky API failures repeat the same way on every run.</li>
+      </ul>
+      <p>The cookie banner, once accepted or rejected, stays closed until the browser tab session ends. A new browser context (as most test runners create) always shows it again. “Reset settings” clears both.</p>
+    </section>
+
+    <section id="exercises" class="card" data-testid="docs-exercises">
+      <h2>Practice exercises</h2>
+      <ol>
+        <li><strong>First test.</strong> Type “freestyle”, click “Swimming laps, freestyle, light/moderate effort”, enter 150, Pounds, 30, click Calculate → “Calories burned: 197 kcal”.</li>
+        <li><strong>Search.</strong> “stroke” → 3 results (backstroke, breaststroke, sidestroke) sorted A–Z and “3 results”. “BACK” → backstroke. “xyz” → “No techniques found for ‘xyz’”. “b” → “Type at least 2 characters”.</li>
+        <li><strong>Units.</strong> Type 150 in Pounds, switch to Kilograms → 68.0. Choose Stone/Pounds → two fields.</li>
+        <li><strong>Boundaries.</strong> Kilograms 19.9 → error; 20 → OK. Duration 600 → OK; 601 → error. “abc” → “Enter a number”.</li>
+        <li><strong>Data-driven.</strong> Loop over the dataset table above and check the UI result against the formula, or against <code>POST /api/calculate</code>.</li>
+        <li><strong>Modes.</strong> Run the same test with each challenge mode on, without fixed sleeps.</li>
+      </ol>
+    </section>
+
+    <section id="changelog" class="card" data-testid="docs-changelog">
+      <h2>Changelog</h2>
+      <h3>v1.0.0 — 2026-12-02</h3>
+      <ul>
+        <li>First release: search, results list, technique dropdown, calculator modal, validation, API, Docs and Settings.</li>
+        <li>Challenge modes: Delay, Dynamic IDs, Shuffled results, Native select, Iframe, Shadow DOM, Flaky API, Cookie banner. Seed parameter.</li>
+        <li>Dataset v1 with 10 swimming techniques.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-testid="site-footer">
+    <div class="container footer-inner">
+      <span>Automation Playground <span id="app-version" data-testid="app-version">v1.0.0</span> · Build <time id="build-date" data-testid="build-date" datetime="2026-12-02">2026-12-02</time></span>
+      <span class="footer-note">Practice site for test automation. Estimates only, not medical advice.</span>
+    </div>
+  </footer>
+
+  <script src="/js/core.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/docs.js"></script>
+</body>
+</html>
