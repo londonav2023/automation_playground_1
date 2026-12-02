@@ -524,7 +524,7 @@
     var shadow = host.attachShadow({ mode: 'open' });
     var link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = '/css/styles.css';
+    link.href = 'css/styles.css';
     shadow.appendChild(link);
     var mount = document.createElement('div');
     mount.className = 'shadow-mount';

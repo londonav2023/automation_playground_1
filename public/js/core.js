@@ -15,7 +15,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var BUILD_DATE = '2026-12-02';
 
   var LB_TO_KG = 0.45359237;

@@ -16,6 +16,16 @@ npm start
 
 Open <http://localhost:3000>. To use another port: `PORT=8080 npm start`.
 
+## GitHub Pages
+
+The site also runs as static files on GitHub Pages, with no server:
+**https://londonav2023.github.io/automation_playground_1/**
+
+- Every push to `main` runs the tests and deploys the `public/` folder ([.github/workflows/pages.yml](.github/workflows/pages.yml)).
+- One-time setup: in the repository go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+- On GitHub Pages the API runs **inside the page** (the same code as the server, `public/js/api.js`), so the UI, results and messages are identical. There is no HTTP API to call there: for API testing with Postman, REST Assured or curl, run the site locally with `npm start`.
+- How it knows: `public/js/config.js` says `api: 'browser'`; `server.js` serves its own version of that file with `api: 'server'`.
+
 ## Your first test
 
 1. Type `freestyle` in the search box.
@@ -23,15 +33,15 @@ Open <http://localhost:3000>. To use another port: `PORT=8080 npm start`.
 3. Enter weight `150`, unit **Pounds**, duration `30`.
 4. Click **Calculate** and check the result: **Calories burned: 197 kcal**.
 
-Selenium / Playwright / Cypress locators for every element, the formula, the dataset, the validation rules and the API are on the **Docs** page: <http://localhost:3000/docs>.
+Selenium / Playwright / Cypress locators for every element, the formula, the dataset, the validation rules and the API are on the **Docs** page.
 
 ## Pages
 
 | Page | URL | What it is |
 | --- | --- | --- |
 | Home | `/` | Search, results list, technique dropdown and the calculator modal |
-| Docs | `/docs` | Formula, dataset, validation rules, API, locator list, exercises, changelog |
-| Settings | `/settings` | Turn challenge modes on or off, set a random seed, reset settings |
+| Docs | `/docs.html` (or `/docs` on the Node server) | Formula, dataset, validation rules, API, locator list, exercises, changelog |
+| Settings | `/settings.html` (or `/settings` on the Node server) | Turn challenge modes on or off, set a random seed, reset settings |
 
 Useful URL parameters: `?q=back` (search), `?technique=SW-02` (open the calculator), `?mode=delay` (challenge mode), `?seed=42` (repeatable randomness).
 
@@ -77,12 +87,15 @@ public/
   settings.html           Settings page
   calculator.html         Calculator page used inside the iframe (Iframe mode)
   css/styles.css
+  js/config.js            api: 'browser' for static hosting (the Node server replaces it with 'server')
   js/core.js              Dataset, formula, validation and messages – shared by the UI and the API
+  js/api.js               API routes and responses – used by server.js and, on GitHub Pages, by the page
   js/common.js            Settings, challenge modes, seeded random, API client, cookie banner
   js/calculator.js        The calculator component (light DOM, Shadow DOM or iframe)
   js/app.js               Home page logic
   js/settings.js, docs.js, calculator-frame.js
 test/                     The app's own unit and API tests (node:test)
+.github/workflows/        GitHub Pages deployment
 ```
 
 ## Developer notes

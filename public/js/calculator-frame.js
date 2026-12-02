@@ -15,7 +15,7 @@
 
   function close() {
     if (inFrame) post({ type: 'calculator:close' });
-    else window.location.href = '/';
+    else window.location.href = './';
   }
 
   document.addEventListener('keydown', function (e) {
