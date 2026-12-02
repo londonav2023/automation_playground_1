@@ -519,3 +519,5 @@ select.input { appearance: auto; cursor: pointer; }
   .mode-row { grid-template-columns: auto 1fr; }
   .mode-key { grid-column: 2; }
 }
+
+.banner-info { background: var(--accent-soft); color: var(--text); border: 1px solid #b6cdea; font-weight: 500; }

@@ -4,20 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How Many Calories Did I Burn?</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <!-- This page is loaded inside an iframe in the "Iframe" challenge mode. -->
 <body data-page="calculator-frame" class="frame-body">
   <div id="frame-mount" data-testid="frame-mount"></div>
   <div class="empty-state" id="frame-not-found" data-testid="not-found-container" hidden>
     <p data-testid="not-found">Technique not found</p>
-    <a href="/" target="_top" data-testid="back-to-search">Back to search</a>
+    <a href="./" target="_top" data-testid="back-to-search">Back to search</a>
   </div>
 
-  <script src="/js/core.js"></script>
-  <script src="/js/common.js"></script>
-  <script src="/js/calculator.js"></script>
-  <script src="/js/calculator-frame.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/calculator-frame.js"></script>
 </body>
 </html>

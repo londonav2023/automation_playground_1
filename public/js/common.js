@@ -80,7 +80,21 @@
 
   /* ---------- API client ---------- */
 
+  // "server": real HTTP calls to /api (npm start).
+  // "browser": static hosting such as GitHub Pages has no server, so the same
+  // API code (js/api.js) runs inside the page. See js/config.js.
+  var config = window.PLAYGROUND_CONFIG || {};
+  var apiMode = config.api === 'server' ? 'server' : 'browser';
+
   function request(url, options) {
+    options = options || {};
+    if (apiMode === 'browser') {
+      // Answer asynchronously, like a real network call would.
+      return sleep(30).then(function () {
+        var r = window.PlaygroundApi.handle(options.method || 'GET', url, options.body);
+        return { status: r.status, ok: r.status >= 200 && r.status < 300, data: JSON.parse(JSON.stringify(r.body)) };
+      });
+    }
     return fetch(url, options).then(function (res) {
       return res.json().catch(function () { return null; }).then(function (data) {
         return { status: res.status, ok: res.ok, data: data };
@@ -89,15 +103,16 @@
   }
 
   var api = {
+    mode: apiMode,
     searchTechniques: function (q) {
-      var url = '/api/techniques' + (q ? '?q=' + encodeURIComponent(q) : '');
+      var url = 'api/techniques' + (q ? '?q=' + encodeURIComponent(q) : '');
       return request(url);
     },
     getTechnique: function (id) {
-      return request('/api/techniques/' + encodeURIComponent(id));
+      return request('api/techniques/' + encodeURIComponent(id));
     },
     calculate: function (body) {
-      var url = '/api/calculate';
+      var url = 'api/calculate';
       if (has('flaky-api')) {
         url += '?mode=flaky-api&seed=' + seed + '&call=' + (apiCall++);
       }

@@ -115,7 +115,7 @@
       li.className = 'result';
       var a = document.createElement('a');
       a.className = 'result-link';
-      a.href = '/?technique=' + encodeURIComponent(t.id);
+      a.href = './?technique=' + encodeURIComponent(t.id);
       a.id = 'result-' + t.id;
       a.setAttribute('data-testid', 'result-item-' + t.id);
       a.setAttribute('data-technique-id', t.id);
@@ -270,7 +270,7 @@
       frame.name = 'calc-iframe';
       frame.title = 'Calories calculator';
       frame.setAttribute('data-testid', 'calc-iframe');
-      frame.src = '/calculator.html?technique=' + encodeURIComponent(technique.id) + '&' + P.modeQuery();
+      frame.src = 'calculator.html?technique=' + encodeURIComponent(technique.id) + '&' + P.modeQuery();
       P.applyDynamicIds(wrap(frame));
       el.mount.appendChild(frame);
       frame.addEventListener('load', function () { try { frame.focus(); } catch (e) { /* ignore */ } });
